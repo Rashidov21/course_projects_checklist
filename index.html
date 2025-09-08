@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16 oylik Fullstack dasturlash kursi - Geeks Andijan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card {
+            min-height: 100vh;
+            scroll-snap-align: start;
+        }
+        
+        .scroll-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        
+        @media print {
+            .card {
+                min-height: auto;
+                page-break-after: always;
+                scroll-snap-align: none;
+            }
+            .scroll-container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+        
+        .gradient-bg-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-bg-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .gradient-bg-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .gradient-bg-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .gradient-bg-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .gradient-bg-6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .gradient-bg-7 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .gradient-bg-8 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+        .gradient-bg-9 { background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); }
+        .gradient-bg-10 { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .gradient-bg-11 { background: linear-gradient(135deg, #ff8a80 0%, #ea80fc 100%); }
+        .gradient-bg-12 { background: linear-gradient(135deg, #8fd3f4 0%, #84fab0 100%); }
+        .gradient-bg-13 { background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); }
+        .gradient-bg-14 { background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%); }
+        .gradient-bg-15 { background: linear-gradient(135deg, #fdbb2d 0%, #22c1c3 100%); }
+        .gradient-bg-16 { background: linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%); }
+        .gradient-bg-17 { background: linear-gradient(135deg, #2196F3 0%, #4CAF50 100%); }
+        
+        .checkbox-item {
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .checkbox-item input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="scroll-container">
+    <!-- Header Card -->
+    <div class="card gradient-bg-17 flex items-center justify-center p-8">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <!-- Geeks Andijan Logo -->
+            <div class="mb-8">
+                <svg width="120" height="60" viewBox="0 0 120 60" class="mx-auto mb-4 drop-shadow-lg">
+                    <!-- Logo background -->
+                    <rect x="0" y="0" width="120" height="60" rx="15" fill="#fff" opacity="0.95"/>
+                    <!-- G letter -->
+                    <path d="M 15 15 L 15 45 L 35 45 L 35 35 L 25 35 L 25 25 L 35 25 L 35 15 Z" fill="#2563eb"/>
+                    <!-- Geeks text -->
+                    <text x="45" y="25" fill="#2563eb" font-size="12" font-weight="bold">GEEKS</text>
+                    <text x="45" y="40" fill="#22c55e" font-size="10" font-weight="bold">ANDIJAN</text>
+                    <!-- Tech elements -->
+                    <circle cx="100" cy="20" r="3" fill="#f59e0b"/>
+                    <rect x="95" y="35" width="10" height="10" rx="2" fill="#ef4444"/>
+                    <polygon points="85,15 90,20 85,25" fill="#8b5cf6"/>
+                </svg>
+            </div>
+            
+            <div class="text-8xl mb-8">👨‍💻</div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">16 oylik Fullstack dasturlash kursi</h1>
+            <h2 class="text-2xl md:text-3xl font-medium mb-8">Ota-onalar uchun amaliy checklist</h2>
+            <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 max-w-2xl mx-auto mb-8">
+                <p class="text-lg">Farzandingizning dasturlash yo'lidagi har bir qadamini kuzatib boring va qo'llab-quvvatlang!</p>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 max-w-3xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">📞 Aloqa ma'lumotlari</h3>
+                        <div class="space-y-2 text-left">
+                            <p class="flex items-center"><span class="mr-2">📱</span> +998 90 123 45 67</p>
+                            <p class="flex items-center"><span class="mr-2">📧</span> info@geeksandijan.uz</p>
+                            <p class="flex items-center"><span class="mr-2">📍</span> Andijon shahar, Navoi ko'chasi</p>
+                            <p class="flex items-center"><span class="mr-2">🌐</span> www.geeksandijan.uz</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">🔗 Ijtimoiy tarmoqlar</h3>
+                        <div class="flex justify-center space-x-4">
+                            <!-- Telegram -->
+                            <a href="https://t.me/geeksandijan" class="social-icon bg-blue-500 hover:bg-blue-600 p-3 rounded-full transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16l-1.61 7.59c-.12.54-.44.67-.89.42l-2.46-1.81-1.19 1.14c-.13.13-.24.24-.49.24l.17-2.43 4.47-4.03c.19-.17-.04-.27-.3-.1L9.28 13.47l-2.38-.75c-.52-.16-.53-.52.11-.77l9.28-3.58c.43-.16.81.1.67.73z"/>
+                                </svg>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://instagram.com/geeksandijan" class="social-icon bg-pink-500 hover:bg-pink-600 p-3 rounded-full transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <!-- YouTube -->
+                            <a href="https://youtube.com/@geeksandijan" class="social-icon bg-red-500 hover:bg-red-600 p-3 rounded-full transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                            </a>
+                            <!-- Facebook -->
+                            <a href="https://facebook.com/geeksandijan" class="social-icon bg-blue-600 hover:bg-blue-700 p-3 rounded-full transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 1 -->
+    <div class="card gradient-bg-1 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">💻</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 1-oy – Kompyuter savodxonligi</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m1-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m1-1" class="text-lg">Kompyuter qismlarini taniy oladi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m1-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m1-2" class="text-lg">Operatsion tizimlar bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m1-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m1-3" class="text-lg">Fayl va papkalar bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m1-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m1-4" class="text-lg">Klaviatura va sichqoncha bilan tez ishlaydi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Farzandingiz oddiy ariza yozib, fleshkaga ko'chirib bera oladimi?</p>
+                            <p class="text-sm">• Word'da matnni bold, italic, rangli formatlashni bajara oladimi?</p>
+                            <p class="text-sm">• Excel'da summani hisoblab chiqara oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="250" viewBox="0 0 300 250" class="drop-shadow-lg">
+                        <!-- Monitor -->
+                        <rect x="50" y="30" width="200" height="120" rx="8" fill="#2563eb" stroke="#1e40af" stroke-width="3"/>
+                        <rect x="60" y="40" width="180" height="100" rx="4" fill="#1e293b"/>
+                        <!-- Screen content -->
+                        <rect x="70" y="50" width="160" height="80" rx="2" fill="#0f172a"/>
+                        <text x="150" y="85" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="12">Hello World!</text>
+                        <text x="150" y="105" text-anchor="middle" fill="#3b82f6" font-family="monospace" font-size="10">System Ready</text>
+                        
+                        <!-- Monitor stand -->
+                        <rect x="140" y="150" width="20" height="30" fill="#64748b"/>
+                        <rect x="120" y="180" width="60" height="8" rx="4" fill="#64748b"/>
+                        
+                        <!-- Keyboard -->
+                        <rect x="80" y="200" width="140" height="40" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <g fill="#94a3b8">
+                            <rect x="90" y="210" width="8" height="6" rx="1"/>
+                            <rect x="102" y="210" width="8" height="6" rx="1"/>
+                            <rect x="114" y="210" width="8" height="6" rx="1"/>
+                            <rect x="126" y="210" width="8" height="6" rx="1"/>
+                            <rect x="138" y="210" width="8" height="6" rx="1"/>
+                            <rect x="150" y="210" width="8" height="6" rx="1"/>
+                            <rect x="162" y="210" width="8" height="6" rx="1"/>
+                            <rect x="174" y="210" width="8" height="6" rx="1"/>
+                            <rect x="186" y="210" width="8" height="6" rx="1"/>
+                            <rect x="198" y="210" width="8" height="6" rx="1"/>
+                        </g>
+                        
+                        <!-- Mouse -->
+                        <ellipse cx="250" cy="220" rx="12" ry="18" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+                        <line x1="250" y1="210" x2="250" y2="225" stroke="#94a3b8" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 2 -->
+    <div class="card gradient-bg-2 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🌐</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 2-oy – Internet va xavfsizlik</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m2-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m2-1" class="text-lg">Internet qanday ishlashini tushunadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m2-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m2-2" class="text-lg">Brauzer va veb-saytlar bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m2-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m2-3" class="text-lg">URL manzillarni tushunadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m2-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m2-4" class="text-lg">Xavfsiz internetdan foydalanadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Farzandingiz email ochib, sizga xat yubora oladimi?</p>
+                            <p class="text-sm">• Internetdan rasm yoki ma'lumot topib bera oladimi?</p>
+                            <p class="text-sm">• Firibgarlikni haqiqiy sayt bilan farqlay oladimi?</p>
+                            <p class="text-sm">• ChatGPT'dan oddiy savolga to'g'ri javob olishni ko'rsata oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="250" viewBox="0 0 300 250" class="drop-shadow-lg">
+                        <!-- Globe/Earth -->
+                        <circle cx="150" cy="125" r="80" fill="#3b82f6" stroke="#1e40af" stroke-width="3"/>
+                        <path d="M 90 125 Q 150 80 210 125 Q 150 170 90 125" fill="none" stroke="#22c55e" stroke-width="2"/>
+                        <path d="M 150 45 Q 180 125 150 205" fill="none" stroke="#22c55e" stroke-width="2"/>
+                        <path d="M 150 45 Q 120 125 150 205" fill="none" stroke="#22c55e" stroke-width="2"/>
+                        
+                        <!-- Network nodes -->
+                        <circle cx="80" cy="80" r="8" fill="#ef4444"/>
+                        <circle cx="220" cy="80" r="8" fill="#ef4444"/>
+                        <circle cx="80" cy="170" r="8" fill="#ef4444"/>
+                        <circle cx="220" cy="170" r="8" fill="#ef4444"/>
+                        
+                        <!-- Connection lines -->
+                        <line x1="88" y1="88" x2="142" y2="117" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="212" y1="88" x2="158" y2="117" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="88" y1="162" x2="142" y2="133" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="212" y1="162" x2="158" y2="133" stroke="#64748b" stroke-width="2" stroke-dasharray="5,5"/>
+                        
+                        <!-- Browser window -->
+                        <rect x="20" y="20" width="100" height="70" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="25" y="25" width="90" height="15" rx="4" fill="#e2e8f0"/>
+                        <circle cx="35" cy="32" r="3" fill="#ef4444"/>
+                        <circle cx="45" cy="32" r="3" fill="#f59e0b"/>
+                        <circle cx="55" cy="32" r="3" fill="#22c55e"/>
+                        <rect x="30" y="45" width="80" height="8" rx="2" fill="#cbd5e1"/>
+                        <rect x="30" y="58" width="60" height="6" rx="2" fill="#cbd5e1"/>
+                        <rect x="30" y="68" width="70" height="6" rx="2" fill="#cbd5e1"/>
+                        
+                        <!-- Server -->
+                        <rect x="180" y="20" width="100" height="70" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        <rect x="190" y="30" width="80" height="8" rx="2" fill="#22c55e"/>
+                        <rect x="190" y="45" width="80" height="8" rx="2" fill="#3b82f6"/>
+                        <rect x="190" y="60" width="80" height="8" rx="2" fill="#f59e0b"/>
+                        <circle cx="200" cy="75" r="3" fill="#22c55e"/>
+                        <circle cx="210" cy="75" r="3" fill="#22c55e"/>
+                        <circle cx="220" cy="75" r="3" fill="#ef4444"/>
+                        
+                        <!-- Data flow arrows -->
+                        <path d="M 120 55 L 180 55" fill="none" stroke="#22c55e" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 3 -->
+    <div class="card gradient-bg-3 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 3-oy – HTML (asoslar)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m3-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m3-1" class="text-lg">HTML teglarini yozadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m3-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m3-2" class="text-lg">Oddiy veb-sahifa yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m3-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m3-3" class="text-lg">Matn, rasm va havolalar qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m3-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m3-4" class="text-lg">Ro'yxat va jadvallar yaratadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Oddiy "Men haqimda" sahifasi yaratib bera oladimi?</p>
+                            <p class="text-sm">• Sahifaga rasm va havola joylay oladimi?</p>
+                            <p class="text-sm">• Siz uchun tabrik sahifasi yasay oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Code editor window -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        
+                        <!-- Title bar -->
+                        <rect x="25" y="25" width="250" height="25" rx="8" fill="#334155"/>
+                        <circle cx="40" cy="37" r="4" fill="#ef4444"/>
+                        <circle cx="55" cy="37" r="4" fill="#f59e0b"/>
+                        <circle cx="70" cy="37" r="4" fill="#22c55e"/>
+                        <text x="150" y="42" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10">index.html</text>
+                        
+                        <!-- HTML Code -->
+                        <text x="35" y="70" fill="#f59e0b" font-family="monospace" font-size="11">&lt;!DOCTYPE html&gt;</text>
+                        <text x="35" y="85" fill="#3b82f6" font-family="monospace" font-size="11">&lt;html&gt;</text>
+                        <text x="45" y="100" fill="#3b82f6" font-family="monospace" font-size="11">&lt;head&gt;</text>
+                        <text x="55" y="115" fill="#22c55e" font-family="monospace" font-size="11">&lt;title&gt;</text>
+                        <text x="105" y="115" fill="#e2e8f0" font-family="monospace" font-size="11">My Website</text>
+                        <text x="175" y="115" fill="#22c55e" font-family="monospace" font-size="11">&lt;/title&gt;</text>
+                        <text x="45" y="130" fill="#3b82f6" font-family="monospace" font-size="11">&lt;/head&gt;</text>
+                        <text x="45" y="145" fill="#3b82f6" font-family="monospace" font-size="11">&lt;body&gt;</text>
+                        <text x="55" y="160" fill="#22c55e" font-family="monospace" font-size="11">&lt;h1&gt;</text>
+                        <text x="90" y="160" fill="#e2e8f0" font-family="monospace" font-size="11">Salom Dunyo!</text>
+                        <text x="170" y="160" fill="#22c55e" font-family="monospace" font-size="11">&lt;/h1&gt;</text>
+                        <text x="55" y="175" fill="#22c55e" font-family="monospace" font-size="11">&lt;p&gt;</text>
+                        <text x="80" y="175" fill="#e2e8f0" font-family="monospace" font-size="11">Bu mening birinchi</text>
+                        <text x="55" y="190" fill="#e2e8f0" font-family="monospace" font-size="11">veb-sahifam</text>
+                        <text x="135" y="190" fill="#22c55e" font-family="monospace" font-size="11">&lt;/p&gt;</text>
+                        <text x="55" y="205" fill="#22c55e" font-family="monospace" font-size="11">&lt;a href="#"&gt;</text>
+                        <text x="135" y="205" fill="#e2e8f0" font-family="monospace" font-size="11">Havola</text>
+                        <text x="175" y="205" fill="#22c55e" font-family="monospace" font-size="11">&lt;/a&gt;</text>
+                        <text x="45" y="220" fill="#3b82f6" font-family="monospace" font-size="11">&lt;/body&gt;</text>
+                        <text x="35" y="235" fill="#3b82f6" font-family="monospace" font-size="11">&lt;/html&gt;</text>
+                        
+                        <!-- Cursor -->
+                        <rect x="210" y="232" width="2" height="12" fill="#22c55e">
+                            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+                        </rect>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 4 -->
+    <div class="card gradient-bg-4 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🎨</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 4-oy – CSS (dizayn)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m4-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m4-1" class="text-lg">CSS qoidalarini yozadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m4-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m4-2" class="text-lg">Ranglar va shriftlar o'zgartiradi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m4-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m4-3" class="text-lg">Elementlarni joylashtirishni boshqaradi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m4-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m4-4" class="text-lg">Chiroyli veb-sahifa dizayn qiladi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Matn rangini, shriftini va fonni o'zgartira oladimi?</p>
+                            <p class="text-sm">• Flexbox yordamida rasm va matnni yonma-yon joylay oladimi?</p>
+                            <p class="text-sm">• Telefon va kompyuterda ochiladigan sahifa yaratib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Before/After comparison -->
+                        <!-- Before (Plain HTML) -->
+                        <rect x="20" y="20" width="120" height="120" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="80" y="40" text-anchor="middle" fill="#64748b" font-size="12" font-weight="bold">Before CSS</text>
+                        <text x="30" y="60" fill="#000" font-size="10">Welcome</text>
+                        <text x="30" y="75" fill="#000" font-size="8">This is plain text</text>
+                        <rect x="30" y="85" width="80" height="20" fill="#e5e7eb" stroke="#d1d5db"/>
+                        <text x="70" y="97" text-anchor="middle" fill="#000" font-size="8">Button</text>
+                        <rect x="30" y="110" width="80" height="15" fill="#f3f4f6"/>
+                        
+                        <!-- Arrow -->
+                        <path d="M 150 80 L 170 80" fill="none" stroke="#22c55e" stroke-width="3" marker-end="url(#arrow2)"/>
+                        <text x="160" y="75" text-anchor="middle" fill="#22c55e" font-size="10">CSS</text>
+                        
+                        <!-- After (Styled) -->
+                        <rect x="180" y="20" width="120" height="120" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        <text x="240" y="40" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">After CSS</text>
+                        <text x="190" y="60" fill="#3b82f6" font-size="12" font-weight="bold">Welcome</text>
+                        <text x="190" y="75" fill="#e2e8f0" font-size="9">Beautiful styled text</text>
+                        <rect x="190" y="85" width="80" height="20" rx="10" fill="#3b82f6"/>
+                        <text x="230" y="97" text-anchor="middle" fill="#fff" font-size="8">Button</text>
+                        <rect x="190" y="110" width="80" height="15" rx="4" fill="#22c55e"/>
+                        
+                        <!-- CSS Code Panel -->
+                        <rect x="20" y="160" width="260" height="100" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        <text x="30" y="180" fill="#f59e0b" font-family="monospace" font-size="10">h1 {</text>
+                        <text x="40" y="195" fill="#22c55e" font-family="monospace" font-size="10">color: blue;</text>
+                        <text x="40" y="210" fill="#22c55e" font-family="monospace" font-size="10">font-size: 24px;</text>
+                        <text x="30" y="225" fill="#f59e0b" font-family="monospace" font-size="10">}</text>
+                        
+                        <text x="150" y="180" fill="#f59e0b" font-family="monospace" font-size="10">button {</text>
+                        <text x="160" y="195" fill="#22c55e" font-family="monospace" font-size="10">background: blue;</text>
+                        <text x="160" y="210" fill="#22c55e" font-family="monospace" font-size="10">border-radius: 10px;</text>
+                        <text x="150" y="225" fill="#f59e0b" font-family="monospace" font-size="10">}</text>
+                        
+                        <!-- Color palette -->
+                        <circle cx="30" cy="245" r="8" fill="#3b82f6"/>
+                        <circle cx="50" cy="245" r="8" fill="#22c55e"/>
+                        <circle cx="70" cy="245" r="8" fill="#f59e0b"/>
+                        <circle cx="90" cy="245" r="8" fill="#ef4444"/>
+                        
+                        <defs>
+                            <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 5 -->
+    <div class="card gradient-bg-5 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">⚡</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 5-oy – JavaScript (asoslar 1)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m5-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m5-1" class="text-lg">O'zgaruvchilar yaratadi va ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m5-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m5-2" class="text-lg">Matematik amallarni bajaradi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m5-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m5-3" class="text-lg">Oddiy funksiyalar yozadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m5-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m5-4" class="text-lg">Veb-sahifaga interaktivlik qo'shadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Oddiy kalkulyator yaratib bera oladimi?</p>
+                            <p class="text-sm">• Tugma bosilganda rasmni o'zgartirishni ko'rsata oladimi?</p>
+                            <p class="text-sm">• Soat/davomiy vaqtni ko'rsatuvchi dastur yasay oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Interactive webpage mockup -->
+                        <rect x="20" y="20" width="260" height="180" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Browser bar -->
+                        <rect x="25" y="25" width="250" height="25" rx="8" fill="#e2e8f0"/>
+                        <circle cx="40" cy="37" r="4" fill="#ef4444"/>
+                        <circle cx="55" cy="37" r="4" fill="#f59e0b"/>
+                        <circle cx="70" cy="37" r="4" fill="#22c55e"/>
+                        
+                        <!-- Interactive button -->
+                        <rect x="100" y="80" width="100" height="40" rx="20" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+                        <text x="150" y="105" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Click Me!</text>
+                        
+                        <!-- Click effect -->
+                        <circle cx="150" cy="100" r="25" fill="none" stroke="#22c55e" stroke-width="3" opacity="0.7">
+                            <animate attributeName="r" values="25;35;25" dur="1.5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.7;0;0.7" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                        
+                        <!-- Alert popup -->
+                        <rect x="80" y="140" width="140" height="50" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="2" drop-shadow="0 4px 6px rgba(0,0,0,0.1)"/>
+                        <text x="150" y="160" text-anchor="middle" fill="#374151" font-size="12">Salom Dunyo!</text>
+                        <rect x="130" y="170" width="40" height="15" rx="4" fill="#22c55e"/>
+                        <text x="150" y="180" text-anchor="middle" fill="#fff" font-size="8">OK</text>
+                        
+                        <!-- JavaScript code panel -->
+                        <rect x="20" y="210" width="260" height="60" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        <text x="30" y="230" fill="#f59e0b" font-family="monospace" font-size="10">function showAlert() {</text>
+                        <text x="40" y="245" fill="#22c55e" font-family="monospace" font-size="10">alert('Salom Dunyo!');</text>
+                        <text x="30" y="260" fill="#f59e0b" font-family="monospace" font-size="10">}</text>
+                        
+                        <!-- Variables visualization -->
+                        <rect x="180" y="225" width="90" height="35" rx="4" fill="#334155"/>
+                        <text x="185" y="240" fill="#3b82f6" font-family="monospace" font-size="9">let name = "Ali";</text>
+                        <text x="185" y="252" fill="#22c55e" font-family="monospace" font-size="9">let age = 16;</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 6 -->
+    <div class="card gradient-bg-6 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">⚡</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 6-oy – JavaScript (asoslar 2)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m6-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m6-1" class="text-lg">DOM bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m6-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m6-2" class="text-lg">Event handlerlar yozadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m6-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m6-3" class="text-lg">API bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m6-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m6-4" class="text-lg">Murakkab interaktiv dasturlar yaratadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Sizning ismlaringizdan to-do ro'yxat yasay oladimi?</p>
+                            <p class="text-sm">• Internetdan ob-havo olib, ekranda ko'rsata oladimi?</p>
+                            <p class="text-sm">• Forma (ism, email)ni tekshiradigan dastur yozib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Todo App Container -->
+                        <rect x="50" y="20" width="200" height="240" rx="15" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Header -->
+                        <rect x="55" y="25" width="190" height="40" rx="10" fill="#3b82f6"/>
+                        <text x="150" y="50" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">My Todo List</text>
+                        
+                        <!-- Add task input -->
+                        <rect x="65" y="75" width="130" height="25" rx="5" fill="#fff" stroke="#d1d5db"/>
+                        <text x="70" y="92" fill="#9ca3af" font-size="10">Add new task...</text>
+                        
+                        <!-- Add button -->
+                        <rect x="200" y="75" width="40" height="25" rx="5" fill="#22c55e"/>
+                        <text x="220" y="92" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Add</text>
+                        
+                        <!-- Todo items -->
+                        <!-- Completed task -->
+                        <rect x="65" y="115" width="170" height="30" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+                        <circle cx="80" cy="130" r="6" fill="#22c55e"/>
+                        <path d="M 77 130 L 79 132 L 83 128" fill="none" stroke="#fff" stroke-width="2"/>
+                        <text x="95" y="135" fill="#16a34a" font-size="11" text-decoration="line-through">HTML o'rganish</text>
+                        <rect x="215" y="120" width="15" height="15" rx="3" fill="#ef4444"/>
+                        <text x="222" y="130" text-anchor="middle" fill="#fff" font-size="8">×</text>
+                        
+                        <!-- Active task -->
+                        <rect x="65" y="150" width="170" height="30" rx="5" fill="#fff" stroke="#e5e7eb"/>
+                        <circle cx="80" cy="165" r="6" fill="none" stroke="#d1d5db" stroke-width="2"/>
+                        <text x="95" y="170" fill="#374151" font-size="11">CSS stillarini o'rganish</text>
+                        <rect x="215" y="155" width="15" height="15" rx="3" fill="#ef4444"/>
+                        <text x="222" y="165" text-anchor="middle" fill="#fff" font-size="8">×</text>
+                        
+                        <!-- Another active task -->
+                        <rect x="65" y="185" width="170" height="30" rx="5" fill="#fff" stroke="#e5e7eb"/>
+                        <circle cx="80" cy="200" r="6" fill="none" stroke="#d1d5db" stroke-width="2"/>
+                        <text x="95" y="205" fill="#374151" font-size="11">JavaScript funksiyalari</text>
+                        <rect x="215" y="190" width="15" height="15" rx="3" fill="#ef4444"/>
+                        <text x="222" y="200" text-anchor="middle" fill="#fff" font-size="8">×</text>
+                        
+                        <!-- Stats -->
+                        <rect x="65" y="225" width="170" height="25" rx="5" fill="#f3f4f6"/>
+                        <text x="75" y="240" fill="#6b7280" font-size="10">Completed: 1/3 tasks</text>
+                        <circle cx="210" cy="237" r="8" fill="#3b82f6"/>
+                        <text x="210" y="241" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">33%</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 7 -->
+    <div class="card gradient-bg-7 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">⚛️</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 7-oy – React (komponentlar)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m7-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m7-1" class="text-lg">React komponentlarini yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m7-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m7-2" class="text-lg">JSX sintaksisini ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m7-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m7-3" class="text-lg">Props va State bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m7-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m7-4" class="text-lg">Oddiy React ilovasi yaratadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Kitoblar ro'yxati ilovasini yaratib bera oladimi?</p>
+                            <p class="text-sm">• Props va state'ni ishlatib ko'rsata oladimi?</p>
+                            <p class="text-sm">• Oddiy tugma bosilganda ma'lumotni o'zgartirishni ko'rsata oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- React Component Tree -->
+                        <rect x="20" y="20" width="260" height="180" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- App Component -->
+                        <rect x="120" y="35" width="60" height="30" rx="6" fill="#61dafb" stroke="#0ea5e9"/>
+                        <text x="150" y="55" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="bold">App</text>
+                        
+                        <!-- Header Component -->
+                        <rect x="40" y="85" width="60" height="25" rx="5" fill="#22c55e" stroke="#16a34a"/>
+                        <text x="70" y="102" text-anchor="middle" fill="#fff" font-size="10">Header</text>
+                        
+                        <!-- Main Component -->
+                        <rect x="120" y="85" width="60" height="25" rx="5" fill="#f59e0b" stroke="#d97706"/>
+                        <text x="150" y="102" text-anchor="middle" fill="#fff" font-size="10">Main</text>
+                        
+                        <!-- Footer Component -->
+                        <rect x="200" y="85" width="60" height="25" rx="5" fill="#ef4444" stroke="#dc2626"/>
+                        <text x="230" y="102" text-anchor="middle" fill="#fff" font-size="10">Footer</text>
+                        
+                        <!-- Child Components -->
+                        <rect x="100" y="130" width="40" height="20" rx="4" fill="#8b5cf6" stroke="#7c3aed"/>
+                        <text x="120" y="143" text-anchor="middle" fill="#fff" font-size="8">Button</text>
+                        
+                        <rect x="160" y="130" width="40" height="20" rx="4" fill="#ec4899" stroke="#db2777"/>
+                        <text x="180" y="143" text-anchor="middle" fill="#fff" font-size="8">Card</text>
+                        
+                        <!-- Connection lines -->
+                        <line x1="150" y1="65" x2="70" y2="85" stroke="#64748b" stroke-width="2"/>
+                        <line x1="150" y1="65" x2="150" y2="85" stroke="#64748b" stroke-width="2"/>
+                        <line x1="150" y1="65" x2="230" y2="85" stroke="#64748b" stroke-width="2"/>
+                        <line x1="150" y1="110" x2="120" y2="130" stroke="#64748b" stroke-width="2"/>
+                        <line x1="150" y1="110" x2="180" y2="130" stroke="#64748b" stroke-width="2"/>
+                        
+                        <!-- JSX Code Example -->
+                        <rect x="30" y="210" width="240" height="60" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        <text x="40" y="230" fill="#f59e0b" font-family="monospace" font-size="10">function Welcome(props) {</text>
+                        <text x="50" y="245" fill="#22c55e" font-family="monospace" font-size="10">return &lt;h1&gt;Salom {props.name}!&lt;/h1&gt;;</text>
+                        <text x="40" y="260" fill="#f59e0b" font-family="monospace" font-size="10">}</text>
+                        
+                        <!-- Props flow -->
+                        <text x="40" y="175" fill="#3b82f6" font-size="10" font-weight="bold">Props ⬇️</text>
+                        <text x="200" y="175" fill="#22c55e" font-size="10" font-weight="bold">State 🔄</text>
+                        
+                        <!-- React logo -->
+                        <circle cx="250" cy="45" r="12" fill="none" stroke="#61dafb" stroke-width="2"/>
+                        <ellipse cx="250" cy="45" rx="18" ry="6" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(60 250 45)"/>
+                        <ellipse cx="250" cy="45" rx="18" ry="6" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(-60 250 45)"/>
+                        <circle cx="250" cy="45" r="3" fill="#61dafb"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 8 -->
+    <div class="card gradient-bg-8 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🔗</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 8-oy – React (routing)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m8-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m8-1" class="text-lg">Ko'p sahifali React ilovasi yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m8-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m8-2" class="text-lg">React Router ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m8-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m8-3" class="text-lg">useState va useEffect hooks ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m8-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m8-4" class="text-lg">Navigatsiya va sahifalar orasida o'tish qiladi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Ikki yoki undan ko'p sahifali sayt yaratib bera oladimi?</p>
+                            <p class="text-sm">• Filmlar ilovasidan ma'lumot qidirib ko'rsata oladimi?</p>
+                            <p class="text-sm">• API'dan kelgan ma'lumotni sahifada chiqara oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Multi-page React app visualization -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Navigation bar -->
+                        <rect x="30" y="30" width="240" height="30" rx="6" fill="#1e293b"/>
+                        <text x="40" y="50" fill="#fff" font-size="12" font-weight="bold">MyApp</text>
+                        
+                        <!-- Navigation links -->
+                        <rect x="120" y="35" width="35" height="20" rx="10" fill="#3b82f6"/>
+                        <text x="137" y="48" text-anchor="middle" fill="#fff" font-size="9">Home</text>
+                        
+                        <rect x="160" y="35" width="35" height="20" rx="10" fill="#64748b"/>
+                        <text x="177" y="48" text-anchor="middle" fill="#fff" font-size="9">About</text>
+                        
+                        <rect x="200" y="35" width="40" height="20" rx="10" fill="#64748b"/>
+                        <text x="220" y="48" text-anchor="middle" fill="#fff" font-size="9">Contact</text>
+                        
+                        <!-- Page content area -->
+                        <rect x="30" y="70" width="240" height="120" rx="6" fill="#fff" stroke="#e5e7eb"/>
+                        
+                        <!-- Home page content -->
+                        <text x="150" y="95" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="bold">Welcome Home!</text>
+                        <rect x="50" y="105" width="200" height="60" rx="4" fill="#f3f4f6"/>
+                        <text x="150" y="125" text-anchor="middle" fill="#6b7280" font-size="10">This is the home page content</text>
+                        <text x="150" y="140" text-anchor="middle" fill="#6b7280" font-size="10">Rendered by React Router</text>
+                        
+                        <!-- Route visualization -->
+                        <text x="40" y="160" fill="#3b82f6" font-size="8">Route: /home</text>
+                        <text x="180" y="160" fill="#22c55e" font-size="8">Component: HomePage</text>
+                        
+                        <!-- Hooks code panel -->
+                        <rect x="30" y="200" width="240" height="50" rx="6" fill="#1e293b"/>
+                        <text x="40" y="220" fill="#f59e0b" font-family="monospace" font-size="9">const [count, setCount] = useState(0);</text>
+                        <text x="40" y="235" fill="#22c55e" font-family="monospace" font-size="9">useEffect(() => {</text>
+                        <text x="50" y="248" fill="#22c55e" font-family="monospace" font-size="9">document.title = `Count: ${count}`;</text>
+                        
+                        <!-- Router flow arrows -->
+                        <path d="M 140 60 L 140 70" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow5)"/>
+                        
+                        <!-- Page transition animation -->
+                        <rect x="200" y="80" width="60" height="40" rx="4" fill="#f0f9ff" stroke="#3b82f6" stroke-dasharray="3,3">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                        </rect>
+                        <text x="230" y="105" text-anchor="middle" fill="#3b82f6" font-size="10">Page Transition</text>
+                        
+                        <!-- Hook lifecycle -->
+                        <circle cx="60" cy="220" r="8" fill="#22c55e"/>
+                        <text x="60" y="225" text-anchor="middle" fill="#fff" font-size="6">Hook</text>
+                        <path d="M 68 220 Q 80 210 90 220" fill="none" stroke="#22c55e" stroke-width="2"/>
+                        <text x="95" y="225" fill="#22c55e" font-size="8">State Update</text>
+                        
+                        <defs>
+                            <marker id="arrow5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 9 -->
+    <div class="card gradient-bg-9 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🛒</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 9-oy – React (mini do'kon)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m9-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m9-1" class="text-lg">E-commerce komponentlari yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m9-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m9-2" class="text-lg">Savatcha funksiyasini qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m9-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m9-3" class="text-lg">Mahsulotlar ro'yxatini boshqaradi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m9-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m9-4" class="text-lg">Tailwind CSS bilan dizayn qiladi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Savatchaga mahsulot qo'shish va o'chirishni ko'rsata oladimi?</p>
+                            <p class="text-sm">• Tailwind yordamida dizayn berib bera oladimi?</p>
+                            <p class="text-sm">• Oddiy "mini internet-do'kon" yaratib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- E-commerce website mockup -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Header with navigation -->
+                        <rect x="25" y="25" width="250" height="30" rx="8" fill="#1e293b"/>
+                        <text x="40" y="45" fill="#fff" font-size="12" font-weight="bold">TechShop</text>
+                        <rect x="200" y="32" width="60" height="16" rx="8" fill="#22c55e"/>
+                        <text x="230" y="43" text-anchor="middle" fill="#fff" font-size="8">🛒 Cart (3)</text>
+                        
+                        <!-- Product grid -->
+                        <!-- Product 1 -->
+                        <rect x="35" y="70" width="70" height="80" rx="6" fill="#fff" stroke="#e5e7eb"/>
+                        <rect x="40" y="75" width="60" height="40" rx="4" fill="#3b82f6"/>
+                        <text x="70" y="100" text-anchor="middle" fill="#fff" font-size="10">📱</text>
+                        <text x="70" y="125" text-anchor="middle" fill="#374151" font-size="9">iPhone 15</text>
+                        <text x="70" y="138" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">$999</text>
+                        
+                        <!-- Product 2 -->
+                        <rect x="115" y="70" width="70" height="80" rx="6" fill="#fff" stroke="#e5e7eb"/>
+                        <rect x="120" y="75" width="60" height="40" rx="4" fill="#f59e0b"/>
+                        <text x="150" y="100" text-anchor="middle" fill="#fff" font-size="10">💻</text>
+                        <text x="150" y="125" text-anchor="middle" fill="#374151" font-size="9">MacBook Pro</text>
+                        <text x="150" y="138" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">$1999</text>
+                        
+                        <!-- Product 3 -->
+                        <rect x="195" y="70" width="70" height="80" rx="6" fill="#fff" stroke="#e5e7eb"/>
+                        <rect x="200" y="75" width="60" height="40" rx="4" fill="#ef4444"/>
+                        <text x="230" y="100" text-anchor="middle" fill="#fff" font-size="10">🎧</text>
+                        <text x="230" y="125" text-anchor="middle" fill="#374151" font-size="9">AirPods Pro</text>
+                        <text x="230" y="138" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="bold">$249</text>
+                        
+                        <!-- Shopping cart sidebar -->
+                        <rect x="190" y="160" width="80" height="90" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+                        <text x="230" y="175" text-anchor="middle" fill="#374151" font-size="10" font-weight="bold">Shopping Cart</text>
+                        
+                        <!-- Cart items -->
+                        <rect x="195" y="180" width="70" height="15" rx="3" fill="#fff"/>
+                        <text x="200" y="190" fill="#374151" font-size="7">iPhone 15 x1</text>
+                        <text x="255" y="190" text-anchor="end" fill="#22c55e" font-size="7">$999</text>
+                        
+                        <rect x="195" y="200" width="70" height="15" rx="3" fill="#fff"/>
+                        <text x="200" y="210" fill="#374151" font-size="7">AirPods x1</text>
+                        <text x="255" y="210" text-anchor="end" fill="#22c55e" font-size="7">$249</text>
+                        
+                        <!-- Total -->
+                        <rect x="195" y="220" width="70" height="20" rx="4" fill="#22c55e"/>
+                        <text x="230" y="235" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Total: $1248</text>
+                        
+                        <!-- React code -->
+                        <rect x="30" y="160" width="140" height="60" rx="6" fill="#1e293b"/>
+                        <text x="40" y="180" fill="#f59e0b" font-family="monospace" font-size="8">const [cart, setCart] = useState([]);</text>
+                        <text x="40" y="195" fill="#22c55e" font-family="monospace" font-size="8">const addToCart = (product) => {</text>
+                        <text x="50" y="210" fill="#3b82f6" font-family="monospace" font-size="8">setCart([...cart, product]);</text>
+                        
+                        <!-- Features list -->
+                        <text x="30" y="240" fill="#3b82f6" font-size="8">✓ Product Catalog</text>
+                        <text x="130" y="240" fill="#3b82f6" font-size="8">✓ Cart System</text>
+                        <text x="220" y="240" fill="#3b82f6" font-size="8">✓ Tailwind CSS</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 10 -->
+    <div class="card gradient-bg-10 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🐍</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 10-oy – Python (asoslar 1)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m10-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m10-1" class="text-lg">Python sintaksisini o'rganadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m10-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m10-2" class="text-lg">O'zgaruvchilar va ma'lumot turlari bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m10-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m10-3" class="text-lg">Shart operatorlari va sikllarni ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m10-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m10-4" class="text-lg">Oddiy Python dasturlari yozadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Kalkulyator dasturini yozib bera oladimi?</p>
+                            <p class="text-sm">• Oddiy savol-javob o'yini yaratib bera oladimi?</p>
+                            <p class="text-sm">• Matematik masala (kvadrat tenglama, sonlar yig'indisi) yecha oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Python IDE/Editor -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                        
+                        <!-- Title bar -->
+                        <rect x="25" y="25" width="250" height="25" rx="8" fill="#334155"/>
+                        <circle cx="40" cy="37" r="4" fill="#ef4444"/>
+                        <circle cx="55" cy="37" r="4" fill="#f59e0b"/>
+                        <circle cx="70" cy="37" r="4" fill="#22c55e"/>
+                        <text x="150" y="42" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10">main.py - Python</text>
+                        
+                        <!-- Python code -->
+                        <text x="35" y="70" fill="#f59e0b" font-family="monospace" font-size="10"># Python asoslari</text>
+                        <text x="35" y="85" fill="#3b82f6" font-family="monospace" font-size="10">name = "Ali"</text>
+                        <text x="35" y="100" fill="#3b82f6" font-family="monospace" font-size="10">age = 16</text>
+                        <text x="35" y="115" fill="#3b82f6" font-family="monospace" font-size="10">is_student = True</text>
+                        
+                        <!-- List example -->
+                        <text x="35" y="135" fill="#22c55e" font-family="monospace" font-size="10">fruits = ["olma", "banan"]</text>
+                        
+                        <!-- Dictionary example -->
+                        <text x="35" y="150" fill="#ec4899" font-family="monospace" font-size="10">student = {</text>
+                        <text x="45" y="165" fill="#ec4899" font-family="monospace" font-size="10">"name": "Ali",</text>
+                        <text x="45" y="180" fill="#ec4899" font-family="monospace" font-size="10">"age": 16</text>
+                        <text x="35" y="195" fill="#ec4899" font-family="monospace" font-size="10">}</text>
+                        
+                        <!-- Function example -->
+                        <text x="35" y="215" fill="#8b5cf6" font-family="monospace" font-size="10">def salom(ism):</text>
+                        <text x="45" y="230" fill="#e2e8f0" font-family="monospace" font-size="10">return f"Salom {ism}!"</text>
+                        
+                        <!-- Output -->
+                        <text x="35" y="250" fill="#22c55e" font-family="monospace" font-size="10">print(salom(name))</text>
+                        
+                        <!-- Python logo/snake -->
+                        <path d="M 220 70 Q 240 60 260 70 Q 270 80 260 90 Q 240 100 220 90 Q 210 80 220 70" 
+                              fill="#3776ab" stroke="#ffd43b" stroke-width="2"/>
+                        <circle cx="225" cy="75" r="2" fill="#fff"/>
+                        
+                        <!-- Data types visualization -->
+                        <rect x="200" y="110" width="70" height="80" rx="6" fill="#334155"/>
+                        <text x="235" y="125" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="bold">Data Types</text>
+                        
+                        <!-- String -->
+                        <rect x="210" y="130" width="50" height="12" rx="2" fill="#22c55e"/>
+                        <text x="235" y="139" text-anchor="middle" fill="#fff" font-size="7">String</text>
+                        
+                        <!-- Integer -->
+                        <rect x="210" y="145" width="50" height="12" rx="2" fill="#3b82f6"/>
+                        <text x="235" y="154" text-anchor="middle" fill="#fff" font-size="7">Integer</text>
+                        
+                        <!-- List -->
+                        <rect x="210" y="160" width="50" height="12" rx="2" fill="#ec4899"/>
+                        <text x="235" y="169" text-anchor="middle" fill="#fff" font-size="7">List</text>
+                        
+                        <!-- Dictionary -->
+                        <rect x="210" y="175" width="50" height="12" rx="2" fill="#8b5cf6"/>
+                        <text x="235" y="184" text-anchor="middle" fill="#fff" font-size="7">Dict</text>
+                        
+                        <!-- Console output -->
+                        <rect x="200" y="200" width="70" height="30" rx="4" fill="#0f172a"/>
+                        <text x="235" y="215" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="8">>>> Salom Ali!</text>
+                        <text x="235" y="225" text-anchor="middle" fill="#22c55e" font-family="monospace" font-size="8">>>> True</text>
+                        
+                        <!-- Cursor animation -->
+                        <rect x="180" y="247" width="2" height="12" fill="#22c55e">
+                            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+                        </rect>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 11 -->
+    <div class="card gradient-bg-11 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🐍</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 11-oy – Python (asoslar 2)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m11-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m11-1" class="text-lg">Fayllar bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m11-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m11-2" class="text-lg">Xatoliklarni boshqaradi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m11-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m11-3" class="text-lg">Modullar va kutubxonalar ishlatadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m11-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m11-4" class="text-lg">Murakkab Python dasturlari yozadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Faylga yozib, fayldan o'qib ko'rsata oladimi?</p>
+                            <p class="text-sm">• Oddiy telefon raqamlar bazasi yaratib bera oladimi?</p>
+                            <p class="text-sm">• Grafikali To-Do ilova yaratib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- File operations visualization -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- File system -->
+                        <rect x="30" y="30" width="240" height="40" rx="8" fill="#1e293b"/>
+                        <text x="150" y="55" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">📁 File Operations</text>
+                        
+                        <!-- Files -->
+                        <rect x="40" y="85" width="60" height="50" rx="6" fill="#3b82f6" stroke="#2563eb"/>
+                        <text x="70" y="105" text-anchor="middle" fill="#fff" font-size="10">📄 data.txt</text>
+                        <text x="70" y="120" text-anchor="middle" fill="#fff" font-size="8">Read/Write</text>
+                        
+                        <rect x="120" y="85" width="60" height="50" rx="6" fill="#22c55e" stroke="#16a34a"/>
+                        <text x="150" y="105" text-anchor="middle" fill="#fff" font-size="10">📊 contacts.csv</text>
+                        <text x="150" y="120" text-anchor="middle" fill="#fff" font-size="8">Database</text>
+                        
+                        <rect x="200" y="85" width="60" height="50" rx="6" fill="#f59e0b" stroke="#d97706"/>
+                        <text x="230" y="105" text-anchor="middle" fill="#fff" font-size="10">🖼️ image.jpg</text>
+                        <text x="230" y="120" text-anchor="middle" fill="#fff" font-size="8">Process</text>
+                        
+                        <!-- Python code for file operations -->
+                        <rect x="30" y="150" width="240" height="80" rx="6" fill="#1e293b"/>
+                        <text x="40" y="170" fill="#f59e0b" font-family="monospace" font-size="9"># File operations</text>
+                        <text x="40" y="185" fill="#22c55e" font-family="monospace" font-size="9">with open('data.txt', 'w') as f:</text>
+                        <text x="50" y="200" fill="#3b82f6" font-family="monospace" font-size="9">f.write('Hello World!')</text>
+                        <text x="40" y="215" fill="#ec4899" font-family="monospace" font-size="9">contacts = pd.read_csv('contacts.csv')</text>
+                        
+                        <!-- Error handling -->
+                        <rect x="30" y="240" width="240" height="30" rx="4" fill="#334155"/>
+                        <text x="40" y="255" fill="#ef4444" font-family="monospace" font-size="8">try: # Error handling</text>
+                        <text x="150" y="255" fill="#22c55e" font-family="monospace" font-size="8">except FileNotFoundError:</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 12 -->
+    <div class="card gradient-bg-12 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🤖</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 12-oy – Python (avtomatlashtirish)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m12-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m12-1" class="text-lg">Avtomatlashtirish skriptlari yozadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m12-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m12-2" class="text-lg">Web scraping qiladi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m12-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m12-3" class="text-lg">Ma'lumotlarni tahlil qiladi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m12-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m12-4" class="text-lg">Pandas va requests kutubxonalarini ishlatadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibent text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Fayllarni turiga qarab papkalarga ajratib bera oladimi?</p>
+                            <p class="text-sm">• Kutubxonalarni (pandas, requests) ishlatib ko'rsata oladimi?</p>
+                            <p class="text-sm">• Oddiy avtomatlashtirish skriptini yaratib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Automation workflow -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Automation header -->
+                        <rect x="30" y="30" width="240" height="30" rx="6" fill="#8b5cf6"/>
+                        <text x="150" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">🤖 Automation Scripts</text>
+                        
+                        <!-- File organizer -->
+                        <rect x="40" y="75" width="80" height="60" rx="6" fill="#22c55e" stroke="#16a34a"/>
+                        <text x="80" y="95" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">File Organizer</text>
+                        <text x="80" y="110" text-anchor="middle" fill="#fff" font-size="8">📁 → 📂</text>
+                        <text x="80" y="125" text-anchor="middle" fill="#fff" font-size="8">Auto Sort</text>
+                        
+                        <!-- Web scraper -->
+                        <rect x="140" y="75" width="80" height="60" rx="6" fill="#3b82f6" stroke="#2563eb"/>
+                        <text x="180" y="95" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Web Scraper</text>
+                        <text x="180" y="110" text-anchor="middle" fill="#fff" font-size="8">🌐 → 📊</text>
+                        <text x="180" y="125" text-anchor="middle" fill="#fff" font-size="8">Data Extract</text>
+                        
+                        <!-- Data analyzer -->
+                        <rect x="40" y="150" width="180" height="50" rx="6" fill="#f59e0b" stroke="#d97706"/>
+                        <text x="130" y="170" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">📈 Data Analyzer</text>
+                        <text x="130" y="185" text-anchor="middle" fill="#fff" font-size="9">Pandas • NumPy • Matplotlib</text>
+                        
+                        <!-- Code example -->
+                        <rect x="30" y="215" width="240" height="40" rx="4" fill="#1e293b"/>
+                        <text x="40" y="230" fill="#22c55e" font-family="monospace" font-size="8">import pandas as pd, requests</text>
+                        <text x="40" y="245" fill="#3b82f6" font-family="monospace" font-size="8">data = pd.read_csv('file.csv').groupby('type')</text>
+                        
+                        <!-- Workflow arrows -->
+                        <path d="M 80 135 L 80 150" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow8)"/>
+                        <path d="M 180 135 L 180 150" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow8)"/>
+                        
+                        <defs>
+                            <marker id="arrow8" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 13 -->
+    <div class="card gradient-bg-13 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🌐</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 13-oy – Django (asoslar)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m13-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m13-1" class="text-lg">Django loyihasini yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m13-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m13-2" class="text-lg">Models, Views va Templates bilan ishlaydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m13-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m13-3" class="text-lg">URL routing qiladi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m13-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m13-4" class="text-lg">Oddiy veb-ilova yaratadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Shaxsiy blog saytini yaratib bera oladimi?</p>
+                            <p class="text-sm">• CRUD funksiyalarini ishlatib ko'rsata oladimi?</p>
+                            <p class="text-sm">• Admin paneldan post qo'shishni ko'rsata oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Django MVT Architecture -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Django logo area -->
+                        <rect x="30" y="30" width="240" height="30" rx="6" fill="#0c4b33"/>
+                        <text x="150" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">Django Framework</text>
+                        
+                        <!-- Model -->
+                        <rect x="40" y="80" width="70" height="60" rx="8" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
+                        <text x="75" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">MODEL</text>
+                        <text x="75" y="115" text-anchor="middle" fill="#fff" font-size="8">Database</text>
+                        <text x="75" y="125" text-anchor="middle" fill="#fff" font-size="8">Data Logic</text>
+                        
+                        <!-- Database icon -->
+                        <rect x="60" y="105" width="30" height="20" rx="2" fill="#16a34a"/>
+                        <ellipse cx="75" cy="105" rx="15" ry="3" fill="#22c55e"/>
+                        <ellipse cx="75" cy="110" rx="15" ry="3" fill="#22c55e"/>
+                        <ellipse cx="75" cy="115" rx="15" ry="3" fill="#22c55e"/>
+                        
+                        <!-- View -->
+                        <rect x="130" y="80" width="70" height="60" rx="8" fill="#3b82f6" stroke="#2563eb" stroke-width="2"/>
+                        <text x="165" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">VIEW</text>
+                        <text x="165" y="115" text-anchor="middle" fill="#fff" font-size="8">Business Logic</text>
+                        <text x="165" y="125" text-anchor="middle" fill="#fff" font-size="8">Controller</text>
+                        
+                        <!-- Gear icon for logic -->
+                        <circle cx="165" cy="110" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+                        <circle cx="165" cy="110" r="4" fill="#fff"/>
+                        
+                        <!-- Template -->
+                        <rect x="220" y="80" width="70" height="60" rx="8" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+                        <text x="255" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">TEMPLATE</text>
+                        <text x="255" y="115" text-anchor="middle" fill="#fff" font-size="8">HTML</text>
+                        <text x="255" y="125" text-anchor="middle" fill="#fff" font-size="8">Presentation</text>
+                        
+                        <!-- HTML icon -->
+                        <rect x="240" y="105" width="30" height="20" rx="2" fill="#d97706"/>
+                        <text x="255" y="118" text-anchor="middle" fill="#fff" font-size="8">&lt;/&gt;</text>
+                        
+                        <!-- Flow arrows -->
+                        <path d="M 110 110 L 130 110" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow6)"/>
+                        <path d="M 200 110 L 220 110" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow6)"/>
+                        
+                        <!-- URL Routing -->
+                        <rect x="40" y="160" width="220" height="30" rx="6" fill="#8b5cf6"/>
+                        <text x="150" y="180" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">URL Routing</text>
+                        <text x="60" y="180" fill="#fff" font-size="10">urls.py → views.py → templates/</text>
+                        
+                        <!-- Django code example -->
+                        <rect x="40" y="200" width="220" height="50" rx="6" fill="#1e293b"/>
+                        <text x="50" y="220" fill="#f59e0b" font-family="monospace" font-size="9"># models.py</text>
+                        <text x="50" y="235" fill="#22c55e" font-family="monospace" font-size="9">class Post(models.Model):</text>
+                        <text x="60" y="248" fill="#3b82f6" font-family="monospace" font-size="9">title = models.CharField(max_length=100)</text>
+                        
+                        <defs>
+                            <marker id="arrow6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 14 -->
+    <div class="card gradient-bg-14 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🔐</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 14-oy – Django (auth va qidiruv)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m14-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m14-1" class="text-lg">Foydalanuvchi autentifikatsiyasini qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m14-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m14-2" class="text-lg">Login va ro'yxatdan o'tish tizimini yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m14-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m14-3" class="text-lg">Qidiruv funksiyasini qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m14-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m14-4" class="text-lg">Foydalanuvchi huquqlarini boshqaradi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Login va ro'yxatdan o'tishni ko'rsata oladimi?</p>
+                            <p class="text-sm">• Sayt ichida qidiruv ishlatib bera oladimi?</p>
+                            <p class="text-sm">• Mahsulot qo'shib, qidiruv orqali topib ko'rsata oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Authentication system -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Header -->
+                        <rect x="30" y="30" width="240" height="30" rx="6" fill="#1e40af"/>
+                        <text x="150" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">🔐 Authentication & Search</text>
+                        
+                        <!-- Login form -->
+                        <rect x="40" y="75" width="100" height="80" rx="8" fill="#3b82f6" stroke="#2563eb"/>
+                        <text x="90" y="95" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Login Form</text>
+                        <rect x="50" y="105" width="80" height="15" rx="3" fill="#fff"/>
+                        <text x="55" y="115" fill="#64748b" font-size="8">Username</text>
+                        <rect x="50" y="125" width="80" height="15" rx="3" fill="#fff"/>
+                        <text x="55" y="135" fill="#64748b" font-size="8">Password</text>
+                        <rect x="70" y="145" width="40" height="15" rx="8" fill="#22c55e"/>
+                        <text x="90" y="155" text-anchor="middle" fill="#fff" font-size="8">Login</text>
+                        
+                        <!-- Search functionality -->
+                        <rect x="160" y="75" width="100" height="80" rx="8" fill="#22c55e" stroke="#16a34a"/>
+                        <text x="210" y="95" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Search System</text>
+                        <rect x="170" y="105" width="80" height="20" rx="10" fill="#fff"/>
+                        <text x="175" y="118" fill="#64748b" font-size="8">Search products...</text>
+                        <circle cx="240" cy="115" r="8" fill="#f59e0b"/>
+                        <text x="240" y="119" text-anchor="middle" fill="#fff" font-size="8">🔍</text>
+                        
+                        <!-- Search results -->
+                        <rect x="170" y="130" width="80" height="20" rx="3" fill="#f0fdf4"/>
+                        <text x="175" y="143" fill="#16a34a" font-size="8">✓ Product found: iPhone</text>
+                        
+                        <!-- User permissions -->
+                        <rect x="40" y="170" width="220" height="50" rx="6" fill="#8b5cf6"/>
+                        <text x="150" y="190" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">User Permissions</text>
+                        <rect x="60" y="200" width="50" height="15" rx="3" fill="#22c55e"/>
+                        <text x="85" y="210" text-anchor="middle" fill="#fff" font-size="8">Admin</text>
+                        <rect x="125" y="200" width="50" height="15" rx="3" fill="#3b82f6"/>
+                        <text x="150" y="210" text-anchor="middle" fill="#fff" font-size="8">User</text>
+                        <rect x="190" y="200" width="50" height="15" rx="3" fill="#f59e0b"/>
+                        <text x="215" y="210" text-anchor="middle" fill="#fff" font-size="8">Guest</text>
+                        
+                        <!-- Django auth code -->
+                        <rect x="40" y="230" width="220" height="25" rx="4" fill="#1e293b"/>
+                        <text x="50" y="245" fill="#22c55e" font-family="monospace" font-size="8">@login_required</text>
+                        <text x="150" y="245" fill="#3b82f6" font-family="monospace" font-size="8">User.objects.filter()</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 15 -->
+    <div class="card gradient-bg-15 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🛍️</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 15-oy – Django (mini e-commerce)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m15-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m15-1" class="text-lg">To'liq e-commerce sayt yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m15-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m15-2" class="text-lg">Mahsulot katalogi va savatcha qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m15-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m15-3" class="text-lg">Buyurtma tizimini yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m15-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m15-4" class="text-lg">Foydalanuvchi profilini boshqaradi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• Mini internet-do'kon yaratib bera oladimi?</p>
+                            <p class="text-sm">• Buyurtmalarni qo'shib va ko'rib bera oladimi?</p>
+                            <p class="text-sm">• Foydalanuvchi profilini ko'rsatib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- E-commerce website -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Header -->
+                        <rect x="30" y="30" width="240" height="25" rx="6" fill="#1e293b"/>
+                        <text x="50" y="47" fill="#fff" font-size="12" font-weight="bold">Django Shop</text>
+                        <rect x="200" y="35" width="60" height="15" rx="8" fill="#22c55e"/>
+                        <text x="230" y="45" text-anchor="middle" fill="#fff" font-size="8">🛒 Cart (2)</text>
+                        
+                        <!-- Product catalog -->
+                        <rect x="40" y="65" width="220" height="80" rx="6" fill="#fff" stroke="#e5e7eb"/>
+                        <text x="150" y="80" text-anchor="middle" fill="#374151" font-size="12" font-weight="bold">Product Catalog</text>
+                        
+                        <!-- Products grid -->
+                        <rect x="50" y="90" width="60" height="45" rx="4" fill="#3b82f6"/>
+                        <text x="80" y="115" text-anchor="middle" fill="#fff" font-size="8">Laptop</text>
+                        <text x="80" y="125" text-anchor="middle" fill="#fff" font-size="8">$999</text>
+                        
+                        <rect x="120" y="90" width="60" height="45" rx="4" fill="#22c55e"/>
+                        <text x="150" y="115" text-anchor="middle" fill="#fff" font-size="8">Phone</text>
+                        <text x="150" y="125" text-anchor="middle" fill="#fff" font-size="8">$599</text>
+                        
+                        <rect x="190" y="90" width="60" height="45" rx="4" fill="#f59e0b"/>
+                        <text x="220" y="115" text-anchor="middle" fill="#fff" font-size="8">Tablet</text>
+                        <text x="220" y="125" text-anchor="middle" fill="#fff" font-size="8">$399</text>
+                        
+                        <!-- Order management -->
+                        <rect x="40" y="155" width="100" height="60" rx="6" fill="#ec4899"/>
+                        <text x="90" y="175" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Orders</text>
+                        <rect x="50" y="185" width="80" height="12" rx="2" fill="#fff"/>
+                        <text x="55" y="193" fill="#ec4899" font-size="7">Order #001 - $999</text>
+                        <rect x="50" y="200" width="80" height="12" rx="2" fill="#fff"/>
+                        <text x="55" y="208" fill="#ec4899" font-size="7">Order #002 - $599</text>
+                        
+                        <!-- User profile -->
+                        <rect x="160" y="155" width="100" height="60" rx="6" fill="#8b5cf6"/>
+                        <text x="210" y="175" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">User Profile</text>
+                        <circle cx="190" cy="190" r="8" fill="#fff"/>
+                        <text x="190" y="195" text-anchor="middle" fill="#8b5cf6" font-size="8">👤</text>
+                        <text x="210" y="190" fill="#fff" font-size="8">Ali Valiyev</text>
+                        <text x="210" y="202" fill="#fff" font-size="8">ali@email.com</text>
+                        
+                        <!-- Django models -->
+                        <rect x="40" y="225" width="220" height="30" rx="4" fill="#1e293b"/>
+                        <text x="50" y="240" fill="#22c55e" font-family="monospace" font-size="8">Product, Order, User</text>
+                        <text x="180" y="240" fill="#3b82f6" font-family="monospace" font-size="8">ForeignKey relations</text>
+                        <text x="50" y="250" fill="#f59e0b" font-family="monospace" font-size="8">Cart.objects.filter(user=request.user)</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Month 16 -->
+    <div class="card gradient-bg-16 flex items-center justify-center p-8">
+        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">🚀</div>
+                        <h2 class="text-3xl font-bold text-gray-800 text-center">🧑‍💻 16-oy – Django Rest Framework (API)</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-blue-600 mb-4">👨‍💻 O'quvchi qila oladi:</h3>
+                        <div class="space-y-3">
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m16-1" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m16-1" class="text-lg">REST API yaratadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m16-2" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m16-2" class="text-lg">Frontend va Backend ni bog'laydi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m16-3" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m16-3" class="text-lg">Token autentifikatsiyasini qo'shadi</label>
+                            </div>
+                            <div class="checkbox-item flex items-center">
+                                <input type="checkbox" id="m16-4" class="w-5 h-5 text-blue-600 rounded mr-3">
+                                <label for="m16-4" class="text-lg">To'liq fullstack loyiha yaratadi</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-2xl p-6">
+                        <h3 class="text-2xl font-semibold text-green-600 mb-4">✅ Nazorat savollari:</h3>
+                        <div class="space-y-2 text-gray-700">
+                            <p class="text-sm">• API yaratib, React frontend bilan bog'lay oladimi?</p>
+                            <p class="text-sm">• Token orqali login tizimini ishlatib ko'rsata oladimi?</p>
+                            <p class="text-sm">• To'liq "Online Shop" yoki "Task Manager" loyihasini ishga tushirib bera oladimi?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <svg width="300" height="280" viewBox="0 0 300 280" class="drop-shadow-lg">
+                        <!-- Full-stack architecture -->
+                        <rect x="20" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+                        
+                        <!-- Header -->
+                        <rect x="30" y="30" width="240" height="25" rx="6" fill="#059669"/>
+                        <text x="150" y="47" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">🚀 Full-Stack Application</text>
+                        
+                        <!-- Frontend (React) -->
+                        <rect x="40" y="65" width="100" height="80" rx="8" fill="#61dafb" stroke="#0ea5e9"/>
+                        <text x="90" y="85" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="bold">React Frontend</text>
+                        <rect x="50" y="95" width="80" height="15" rx="3" fill="#fff"/>
+                        <text x="90" y="105" text-anchor="middle" fill="#0c4a6e" font-size="8">User Interface</text>
+                        <rect x="50" y="115" width="80" height="15" rx="3" fill="#fff"/>
+                        <text x="90" y="125" text-anchor="middle" fill="#0c4a6e" font-size="8">State Management</text>
+                        
+                        <!-- API Connection -->
+                        <rect x="120" y="155" width="60" height="20" rx="10" fill="#f59e0b"/>
+                        <text x="150" y="168" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">REST API</text>
+                        
+                        <!-- Backend (Django) -->
+                        <rect x="160" y="65" width="100" height="80" rx="8" fill="#0c4b33" stroke="#16a34a"/>
+                        <text x="210" y="85" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Django Backend</text>
+                        <rect x="170" y="95" width="80" height="15" rx="3" fill="#22c55e"/>
+                        <text x="210" y="105" text-anchor="middle" fill="#fff" font-size="8">API Endpoints</text>
+                        <rect x="170" y="115" width="80" height="15" rx="3" fill="#22c55e"/>
+                        <text x="210" y="125" text-anchor="middle" fill="#fff" font-size="8">Database Models</text>
+                        
+                        <!-- Database -->
+                        <rect x="180" y="185" width="60" height="40" rx="6" fill="#64748b"/>
+                        <text x="210" y="205" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Database</text>
+                        <text x="210" y="218" text-anchor="middle" fill="#fff" font-size="8">PostgreSQL</text>
+                        
+                        <!-- API flow arrows -->
+                        <path d="M 140 105 L 160 105" fill="none" stroke="#f59e0b" stroke-width="3" marker-end="url(#arrow7)"/>
+                        <path d="M 160 115 L 140 115" fill="none" stroke="#22c55e" stroke-width="3" marker-end="url(#arrow7)"/>
+                        <path d="M 210 145 L 210 185" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow7)"/>
+                        
+                        <!-- Authentication -->
+                        <rect x="40" y="185" width="100" height="30" rx="6" fill="#8b5cf6"/>
+                        <text x="90" y="205" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">🔐 Token Auth</text>
+                        <text x="90" y="215" text-anchor="middle" fill="#fff" font-size="8">JWT Authentication</text>
+                        
+                        <!-- Final project showcase -->
+                        <rect x="40" y="225" width="220" height="30" rx="6" fill="#1e293b"/>
+                        <text x="150" y="245" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="bold">🎉 Fullstack Developer Ready!</text>
+                        <text x="150" y="255" text-anchor="middle" fill="#e2e8f0" font-size="8">React + Django + API + Database</text>
+                        
+                        <defs>
+                            <marker id="arrow7" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                                <polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bc21b0617e89c9',t:'MTc1NzMxMDI0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
